@@ -75,9 +75,32 @@ class _HomePageState extends State<HomePage> {
     memuatData();
   }
 
-  void hapusData(String id) async {
-    await HttpController.deleteUsers(id);
-    memuatData();
+  void hapusData(String id) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Konfirmasi'),
+        content: const Text('Apakah Anda yakin ingin menghapus data ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Batal'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () async {
+              Navigator.of(context).pop();
+              await HttpController.deleteUsers(id);
+              memuatData();
+            },
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
   }
 
   void showInput({dynamic item}) {
